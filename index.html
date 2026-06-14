@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Download Daytime</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{
+      --bg:#09090c; --panel:#131319; --panel2:#181820; --line:#222229; --line2:#2e2e39;
+      --text:#ECECF1; --mut:#878794; --faint:#56565f;
+      --amber:#FFB43A; --amber2:#FF8A1E; --green:#46E5A0;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+      font-family:'Hanken Grotesk',sans-serif; background:var(--bg); color:var(--text);
+      -webkit-font-smoothing:antialiased; min-height:100vh;
+      background-image:
+        radial-gradient(900px 500px at 12% -5%, rgba(255,138,30,.10), transparent 60%),
+        radial-gradient(700px 400px at 100% 0%, rgba(70,229,160,.05), transparent 55%);
+      display:flex; align-items:center; justify-content:center; padding:40px 20px;
+    }
+    .wrap{width:100%; max-width:540px}
+    .brand{display:flex; align-items:center; gap:12px; margin-bottom:28px}
+    .sun{width:34px; height:34px; border-radius:50%;
+      background:radial-gradient(circle at 35% 30%,#FFD27A,#FF8A1E 70%);
+      box-shadow:0 0 16px rgba(255,138,30,.55), inset 0 0 6px rgba(255,255,255,.4)}
+    .brand b{font-size:19px; font-weight:700; letter-spacing:-.01em}
+    .brand small{display:block; font-size:9.5px; color:var(--faint); letter-spacing:.18em; margin-top:2px}
+    h1{font-size:30px; font-weight:700; letter-spacing:-.02em; margin:0 0 6px}
+    .ver{font-size:12px; color:var(--mut); font-weight:500}
+    .ver .tag{color:var(--amber)}
+    .sub{color:var(--mut); font-size:13.5px; margin:14px 0 26px}
+    .primary{display:flex; flex-direction:column; gap:10px; margin-bottom:18px}
+    .dl{display:flex; align-items:center; gap:12px; text-decoration:none;
+      background:var(--panel); border:1px solid var(--line2); border-radius:14px;
+      padding:15px 18px; color:var(--text); transition:.15s}
+    .dl:hover{border-color:#3c3c48; background:var(--panel2)}
+    .dl.main{background:linear-gradient(135deg,#FFC25E,#FF8A1E); border:none; color:#1a0f00}
+    .dl .ic{font-size:22px; width:24px; text-align:center}
+    .dl .lbl{font-weight:600; font-size:14.5px}
+    .dl .meta{font-size:11px; opacity:.7; margin-top:1px}
+    .dl .arrow{margin-left:auto; font-size:16px; opacity:.6}
+    .others{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:30px}
+    .others a{flex:1; min-width:140px; text-decoration:none; color:var(--mut);
+      border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:12.5px; transition:.15s}
+    .others a:hover{border-color:var(--line2); color:var(--text)}
+    .notes h2{font-size:9.5px; text-transform:uppercase; letter-spacing:.16em; color:var(--faint);
+      margin:0 0 12px; display:flex; align-items:center; gap:10px}
+    .notes h2::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--line),transparent)}
+    .notes .body{background:var(--panel); border:1px solid var(--line); border-radius:14px;
+      padding:16px 18px; font-size:13px; line-height:1.65; color:#cdcdd6; white-space:pre-wrap}
+    .foot{margin-top:28px; font-size:11px; color:var(--faint)}
+    .foot a{color:var(--mut)}
+    .muted{color:var(--mut)}
+    .err{color:#FF5C6E; font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <span class="sun"></span>
+      <span><b>Daytime</b><small>STAFF APP</small></span>
+    </div>
+
+    <h1>Download Daytime</h1>
+    <div class="ver" id="ver">Loading latest release…</div>
+    <div class="sub">Time &amp; activity tracking for the team. Pick your platform below.</div>
+
+    <div class="primary" id="primary"></div>
+    <div class="others" id="others"></div>
+
+    <div class="notes" id="notes" style="display:none">
+      <h2>What's new</h2>
+      <div class="body" id="notes-body"></div>
+    </div>
+
+    <div class="foot" id="foot"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
